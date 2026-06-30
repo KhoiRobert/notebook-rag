@@ -1,5 +1,4 @@
 from functools import lru_cache
-from threading import local
 from typing import Literal
 
 from pydantic import BaseSettings, Field, model_validator
@@ -54,3 +53,5 @@ def validate_settings(self) -> "Settings":
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
+
+settings = get_settings()
